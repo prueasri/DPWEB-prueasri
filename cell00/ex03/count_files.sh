@@ -1,2 +1,2 @@
 #!/bin/bash
-find . -type f -o -type d | wc -l | tr -d ' '
+find . -mindepth 1 | wc -l
