@@ -139,7 +139,7 @@ var questions = [
       { text: "อยู่ด้วยกันนะ", trait: "clingyUke" }
     ]
   }
-];
+};
 
 var results = {
   coldSeme: {
