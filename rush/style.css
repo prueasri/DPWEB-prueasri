@@ -1,0 +1,203 @@
+/* ===== ตัวแปรสี: แก้ที่เดียว เปลี่ยนทั้งเว็บ ===== */
+:root {
+  --main: #7c5cbf;        /* สีหลัก (ม่วง) */
+  --main-dark: #5e429b;
+  --bg: #faf8ff;          /* พื้นหลัง */
+  --text: #333333;
+  --card: #ffffff;
+}
+
+/* ทำให้เลื่อนไปยัง section แบบนุ่มนวลเมื่อกดลิงก์ในเมนู */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, "Noto Sans Thai", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ===== แถบเมนู ===== */
+nav {
+  position: sticky;      /* ติดอยู่บนจอตอนเลื่อน */
+  top: 0;
+  z-index: 10;           /* ให้อยู่เหนือเนื้อหาอื่น */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background-color: var(--main);
+}
+
+nav .logo {
+  color: white;
+  font-weight: bold;
+}
+
+nav .links a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+nav .links a:hover {
+  text-decoration: underline;
+}
+
+/* ===== หัวเว็บ ===== */
+header {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+header h1 {
+  font-size: 2.6rem;
+  color: var(--main-dark);
+  margin-bottom: 8px;
+}
+
+header img {
+  width: 100%;
+  max-width: 700px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.start-link {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: var(--main);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 1.1rem;
+}
+
+.start-link:hover {
+  background-color: var(--main-dark);
+}
+
+/* ===== section ทั่วไป: เนื้อหาไม่กว้างเกินไป จัดกึ่งกลาง ===== */
+section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 50px 20px;
+}
+
+section h2 {
+  text-align: center;
+  color: var(--main-dark);
+}
+
+/* ===== การ์ด ===== */
+.card {
+  background-color: var(--card);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+/* ซ่อนองค์ประกอบ (JS จะสลับ class นี้) */
+.hidden {
+  display: none;
+}
+
+/* ===== แถบความคืบหน้า ===== */
+.progress {
+  height: 10px;
+  background-color: #e5def5;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: var(--main);
+  transition: width 0.4s;   /* แถบเลื่อนนุ่มๆ */
+}
+
+#progress-text {
+  text-align: right;
+  font-size: 0.9rem;
+  color: gray;
+}
+
+/* ===== ปุ่มคำตอบ ===== */
+#answers button,
+#restart-btn {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 14px;
+  font-size: 1rem;
+  background-color: white;
+  border: 2px solid var(--main);
+  color: var(--main-dark);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+#answers button:hover,
+#restart-btn:hover {
+  background-color: var(--main);
+  color: white;
+}
+
+/* ===== ผลลัพธ์ ===== */
+#result-box {
+  text-align: center;
+  animation: fadeIn 0.6s;
+}
+
+#result-title {
+  font-size: 2rem;
+  margin: 10px 0;
+}
+
+#result-score {
+  color: gray;
+  font-size: 0.9rem;
+}
+
+/* animation ค่อยๆ ปรากฏ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== การ์ด 3 ใบเรียงกัน ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  background-color: var(--main);
+  color: white;
+}
+
+/* ===== Responsive: จอเล็กกว่า 650px (มือถือ) ===== */
+@media (max-width: 650px) {
+  nav {
+    flex-direction: column;
+    gap: 6px;
+  }
+  nav .links a {
+    margin: 0 10px;
+  }
+  header h1 {
+    font-size: 1.9rem;
+  }
+  .grid {
+    grid-template-columns: 1fr;   /* เรียงเป็นแถวเดียว */
+  }
+}
